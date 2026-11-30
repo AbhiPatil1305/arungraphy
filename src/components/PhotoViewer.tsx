@@ -148,11 +148,9 @@ export function PhotoViewer({
               </p>
             </div>
 
-            {frame.isDemo && (
-              <span className="text-[10px] tracking-[0.22em] uppercase text-[#A5A19A]/70">
-                Studio Demonstration Frame
-              </span>
-            )}
+            <span className="text-[10px] tracking-[0.22em] uppercase text-[#B49A73]/80">
+              ARUNGRAPHY · Arunadesh V.C.
+            </span>
           </div>
         </motion.div>
       )}

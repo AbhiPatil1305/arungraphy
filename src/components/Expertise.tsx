@@ -1,64 +1,29 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Aperture } from 'lucide-react';
-import { EXPERTISE_SKILLS, type ExpertiseItem } from '../data/gallery';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Grid3X3 } from 'lucide-react';
+import { APPLIED_DISCIPLINES, CRAFT_PILLARS } from '../data/gallery';
 import { ViewfinderBrackets } from './ViewfinderBrackets';
 
-function renderSchematicPreview(mode: ExpertiseItem['overlayMode']) {
-  if (mode === 'geometry') {
-    return (
-      <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border border-[#F4F0E8]/10 bg-[#101010]">
-        {/* Architectural / Product Golden Geometry SVG */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 320 200"
-          className="h-full w-full opacity-75"
-        >
-          <line x1="106" y1="0" x2="106" y2="200" stroke="#F4F0E8" strokeOpacity="0.1" />
-          <line x1="213" y1="0" x2="213" y2="200" stroke="#F4F0E8" strokeOpacity="0.1" />
-          <line x1="0" y1="66" x2="320" y2="66" stroke="#F4F0E8" strokeOpacity="0.1" />
-          <line x1="0" y1="133" x2="320" y2="133" stroke="#F4F0E8" strokeOpacity="0.1" />
-          <rect
-            x="48"
-            y="30"
-            width="224"
-            height="140"
-            fill="none"
-            stroke="#B49A73"
-            strokeOpacity="0.5"
-            strokeWidth="1"
-          />
-          <line
-            x1="48"
-            y1="170"
-            x2="272"
-            y2="30"
-            stroke="#B49A73"
-            strokeOpacity="0.28"
-            strokeDasharray="3 4"
-          />
-          <circle
-            cx="160"
-            cy="100"
-            r="34"
-            fill="none"
-            stroke="#F4F0E8"
-            strokeOpacity="0.28"
-          />
-          <circle cx="160" cy="100" r="3" fill="#B49A73" />
-        </svg>
-        <span className="absolute bottom-3 left-4 font-mono text-[9px] tracking-[0.26em] uppercase text-[#A5A19A]/70">
-          PERSPECTIVE · ALIGNMENT · DETAIL
-        </span>
-      </div>
-    );
-  }
-  return null;
-}
-
 export function Expertise() {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const activeSkill = EXPERTISE_SKILLS[selectedIndex];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [showGuides, setShowGuides] = useState(false);
+
+  const active = CRAFT_PILLARS[activeIndex];
+
+  const handleSelect = (idx: number) => {
+    setActiveIndex(idx);
+    setShowGuides(CRAFT_PILLARS[idx].guidesDefault);
+  };
+
+  const goPrev = () => {
+    const nextIdx = (activeIndex - 1 + CRAFT_PILLARS.length) % CRAFT_PILLARS.length;
+    handleSelect(nextIdx);
+  };
+
+  const goNext = () => {
+    const nextIdx = (activeIndex + 1) % CRAFT_PILLARS.length;
+    handleSelect(nextIdx);
+  };
 
   return (
     <section
@@ -73,7 +38,7 @@ export function Expertise() {
             <div className="flex items-center gap-3 text-[10px] tracking-[0.28em] uppercase text-[#B49A73]">
               <span>05</span>
               <span className="h-[1px] w-8 bg-[#B49A73]/60" />
-              <span>Photography Expertise</span>
+              <span>Technical &amp; Artistic Craft</span>
             </div>
 
             <h2
@@ -88,128 +53,174 @@ export function Expertise() {
           </div>
 
           <p className="text-xs leading-relaxed text-[#A5A19A] sm:text-sm lg:col-span-5">
-            Select any capability below to explore how technical command, studio
-            lighting, and editorial framing come together on set.
+            Explore the studio light table below—how camera control, sculpted
+            lighting, framing, and tonal grading shape each photograph.
           </p>
         </div>
 
-        {/* Interactive Craft Index + Aligned Viewfinder Preview */}
-        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
-          {/* Interactive Skills Index */}
+        {/* Light-Table Interactive Studio Desk (Non-Tabular) */}
+        <div className="mt-14 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left: Viewfinder Stage + Contact-Sheet Filmstrip */}
           <div className="lg:col-span-7">
-            <div className="grid h-full grid-cols-1 gap-px border border-[#F4F0E8]/10 bg-[#F4F0E8]/10 sm:grid-cols-2">
-              {EXPERTISE_SKILLS.map((skill, idx) => {
-                const isSelected = idx === selectedIndex;
-                return (
+            <div className="relative overflow-hidden bg-[#191919] p-3 sm:p-4">
+              <ViewfinderBrackets size="md" tone="accent" />
+
+              <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#0c0c0c]">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={active.code}
+                    src={active.visual}
+                    alt={active.visualAlt}
+                    initial={{ opacity: 0.35, scale: 1.02 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0.35 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className={`h-full w-full object-cover ${active.visualPosition}`}
+                  />
+                </AnimatePresence>
+
+                {/* Optional Viewfinder Composition Grid Overlay */}
+                {showGuides && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                  >
+                    <span className="absolute inset-y-0 left-1/3 w-[1px] bg-[#F4F0E8]/30" />
+                    <span className="absolute inset-y-0 left-2/3 w-[1px] bg-[#F4F0E8]/30" />
+                    <span className="absolute inset-x-0 top-1/3 h-[1px] bg-[#F4F0E8]/30" />
+                    <span className="absolute inset-x-0 top-2/3 h-[1px] bg-[#F4F0E8]/30" />
+                    <span className="absolute top-1/2 left-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#B49A73]/70" />
+                  </div>
+                )}
+
+                {/* Subtle Stage Bar */}
+                <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between">
+                  <span className="border border-[#F4F0E8]/15 bg-[#101010]/75 px-3 py-1 font-mono text-[10px] tracking-[0.22em] text-[#F4F0E8] backdrop-blur-sm">
+                    CRAFT {active.code} / 05
+                  </span>
+
                   <button
-                    key={skill.code}
                     type="button"
-                    onClick={() => setSelectedIndex(idx)}
-                    onMouseEnter={() => setSelectedIndex(idx)}
-                    aria-pressed={isSelected}
-                    className={`relative flex cursor-pointer items-center justify-between px-6 py-5 text-left transition-colors duration-250 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#B49A73] ${
-                      isSelected
-                        ? 'bg-[#1b1a18] text-[#F4F0E8]'
-                        : 'bg-[#101010] text-[#A5A19A] hover:bg-[#151515] hover:text-[#F4F0E8]'
+                    onClick={() => setShowGuides((v) => !v)}
+                    aria-pressed={showGuides}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 border px-3 py-1 text-[10px] tracking-[0.2em] uppercase backdrop-blur-sm transition-colors focus:outline-none ${
+                      showGuides
+                        ? 'border-[#B49A73] bg-[#B49A73]/90 text-[#101010]'
+                        : 'border-[#F4F0E8]/20 bg-[#101010]/75 text-[#F4F0E8]/90 hover:border-[#B49A73]'
                     }`}
                   >
-                    {isSelected && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-y-0 left-0 w-[2px] bg-[#B49A73]"
-                      />
-                    )}
+                    <Grid3X3 className="h-3 w-3" strokeWidth={1.6} />
+                    <span>{showGuides ? 'Guides On' : 'Viewfinder Grid'}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
 
-                    <div className="flex items-baseline gap-3.5">
-                      <span
-                        className={`font-mono text-[10px] tracking-[0.2em] ${
-                          isSelected ? 'text-[#B49A73]' : 'text-[#A5A19A]/55'
-                        }`}
-                      >
-                        {skill.code}
+            {/* Interactive 5-Frame Filmstrip Selector */}
+            <div
+              role="tablist"
+              aria-label="Select craft pillar"
+              className="mt-5 grid grid-cols-5 gap-3"
+            >
+              {CRAFT_PILLARS.map((pillar, idx) => {
+                const isSelected = idx === activeIndex;
+                return (
+                  <button
+                    key={pillar.code}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => handleSelect(idx)}
+                    className={`group relative cursor-pointer overflow-hidden border text-left transition-all duration-300 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#B49A73] ${
+                      isSelected
+                        ? 'border-[#B49A73] opacity-100'
+                        : 'border-[#F4F0E8]/12 opacity-55 hover:border-[#F4F0E8]/35 hover:opacity-90'
+                    }`}
+                  >
+                    <img
+                      src={pillar.visual}
+                      alt={pillar.name}
+                      loading="lazy"
+                      className={`aspect-[4/3] w-full object-cover ${pillar.visualPosition}`}
+                    />
+                    <div className="bg-[#141414] px-2 py-1.5">
+                      <span className="block font-mono text-[9px] tracking-[0.2em] text-[#B49A73]">
+                        {pillar.code}
                       </span>
-                      <span className="font-display text-xl sm:text-[1.4rem] font-light">
-                        {skill.name}
+                      <span className="mt-0.5 hidden truncate text-[10px] tracking-[0.06em] text-[#F4F0E8] sm:block">
+                        {pillar.name}
                       </span>
                     </div>
-
-                    <span
-                      aria-hidden="true"
-                      className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                        isSelected ? 'bg-[#B49A73]' : 'bg-transparent'
-                      }`}
-                    />
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Right Viewfinder Detail Panel */}
-          <motion.div
-            key={activeSkill.code}
-            initial={{ opacity: 0.75, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="relative flex flex-col justify-between border border-[#F4F0E8]/12 bg-[#191919] p-7 sm:p-9 lg:col-span-5"
-          >
-            <ViewfinderBrackets size="md" tone="accent" className="m-3" />
-
-            <div>
-              <div className="flex items-center justify-between text-[10px] tracking-[0.26em] uppercase text-[#B49A73]">
-                <span className="font-mono">
-                  {activeSkill.code} / {activeSkill.focus}
-                </span>
-                <Aperture className="h-4 w-4 text-[#B49A73]/80" strokeWidth={1.4} />
+          {/* Right: Editorial Narrative + Applied Disciplines Ribbon */}
+          <div className="lg:col-span-5 lg:pl-4">
+            <motion.div
+              key={active.code}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="flex items-center gap-3 text-[10px] tracking-[0.26em] uppercase text-[#B49A73]">
+                <span className="font-mono">{active.code}</span>
+                <span className="h-[1px] w-6 bg-[#B49A73]/50" />
+                <span>{active.subtitle}</span>
               </div>
 
-              <h3 className="mt-5 font-display text-3xl font-light text-[#F4F0E8] sm:text-4xl">
-                {activeSkill.name}
+              <h3 className="mt-4 font-display text-4xl font-light text-[#F4F0E8] sm:text-5xl">
+                {active.name}
               </h3>
 
-              <p className="mt-3 text-sm leading-relaxed font-light text-[#A5A19A]">
-                {activeSkill.detail}
+              <p className="mt-5 text-sm leading-relaxed font-light text-[#A5A19A] sm:text-base">
+                {active.detail}
               </p>
+            </motion.div>
+
+            {/* Filmstrip Stepper Controls */}
+            <div className="mt-8 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous craft frame"
+                className="inline-flex cursor-pointer items-center justify-center border border-[#F4F0E8]/15 p-2.5 text-[#F4F0E8] transition-colors hover:border-[#B49A73] hover:text-[#B49A73]"
+              >
+                <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next craft frame"
+                className="inline-flex cursor-pointer items-center justify-center border border-[#F4F0E8]/15 p-2.5 text-[#F4F0E8] transition-colors hover:border-[#B49A73] hover:text-[#B49A73]"
+              >
+                <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+              <span className="ml-2 font-mono text-[10px] tracking-[0.22em] uppercase text-[#A5A19A]">
+                Click filmstrip frames to inspect craft
+              </span>
             </div>
 
-            {/* Matched Authentic Visual or Precision Viewfinder Schematic */}
-            <div className="mt-7">
-              {activeSkill.visual ? (
-                <div className="relative overflow-hidden bg-[#101010]">
-                  <img
-                    src={activeSkill.visual}
-                    alt={activeSkill.visualAlt || activeSkill.name}
-                    loading="lazy"
-                    className={`aspect-[16/10] w-full object-cover ${
-                      activeSkill.visualPosition || 'object-top'
-                    } brightness-[0.9] transition-transform duration-700`}
-                  />
-
-                  {/* Subtle Rule-of-Thirds overlay for Composition / Framing */}
-                  {activeSkill.overlayMode === 'thirds' && (
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0"
-                    >
-                      <span className="absolute inset-y-0 left-1/3 w-[1px] bg-[#F4F0E8]/22" />
-                      <span className="absolute inset-y-0 left-2/3 w-[1px] bg-[#F4F0E8]/22" />
-                      <span className="absolute inset-x-0 top-1/3 h-[1px] bg-[#F4F0E8]/22" />
-                      <span className="absolute inset-x-0 top-2/3 h-[1px] bg-[#F4F0E8]/22" />
-                    </div>
-                  )}
-
-                  {activeSkill.overlayMode === 'lighting' && (
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#101010]/40 via-transparent to-[#B49A73]/12"
-                    />
-                  )}
-                </div>
-              ) : (
-                renderSchematicPreview(activeSkill.overlayMode)
-              )}
+            {/* Subtle Disciplines Applied Ribbon (no duplicate table!) */}
+            <div className="mt-12 border-t border-[#F4F0E8]/10 pt-7">
+              <p className="text-[10px] tracking-[0.26em] uppercase text-[#A5A19A]/80">
+                Applied Across Disciplines
+              </p>
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2.5">
+                {APPLIED_DISCIPLINES.map((item) => (
+                  <span
+                    key={item}
+                    className="inline-flex items-center gap-2 text-xs tracking-[0.1em] text-[#F4F0E8]/85"
+                  >
+                    <span className="h-1 w-1 rounded-full bg-[#B49A73]" />
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

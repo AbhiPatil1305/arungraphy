@@ -1,5 +1,3 @@
-import arunadeshPortrait from '../assets/images/arunadesh-portrait.jpg';
-
 export interface PhotoFrame {
   id: string;
   frameNumber: string;
@@ -7,7 +5,7 @@ export interface PhotoFrame {
   alt: string;
   title: string;
   category: string;
-  role: 'featured-large' | 'secondary' | 'vertical' | 'dramatic';
+  orientation: 'portrait' | 'landscape';
   isDemo: boolean;
 }
 
@@ -17,15 +15,15 @@ export interface PhotographyService {
   description: string;
 }
 
-export interface ExpertiseItem {
+export interface CraftPillar {
   code: string;
   name: string;
-  focus: 'Technical' | 'Discipline' | 'Craft';
+  subtitle: string;
   detail: string;
-  visual?: string;
-  visualAlt?: string;
-  visualPosition?: string;
-  overlayMode?: 'viewfinder' | 'thirds' | 'geometry' | 'lighting';
+  visual: string;
+  visualAlt: string;
+  visualPosition: string;
+  guidesDefault: boolean;
 }
 
 export interface ProcessStep {
@@ -34,7 +32,8 @@ export interface ProcessStep {
   description: string;
 }
 
-export const PHOTOGRAPHER_PORTRAIT = arunadeshPortrait;
+export const PHOTOGRAPHER_PORTRAIT = '/images/portfolio/IMG_1147.JPEG';
+export const BRAND_LOGO = '/images/portfolio/IMG_1130.PNG';
 
 export const SITE_CONFIG = {
   brand: 'ARUNGRAPHY.',
@@ -55,49 +54,77 @@ export const SITE_CONFIG = {
 
 /**
  * CENTRAL GALLERY DATA
- * All portfolio images live in `public/images/portfolio/`.
- * To replace any temporary demo image with Arunadesh's final photographs,
- * update the `image` path (and set `isDemo: false`) below.
+ * All photographs in `public/images/portfolio/` are original full-resolution works.
  */
 export const STUDIO_SESSIONS: PhotoFrame[] = [
   {
     id: 'frame-001',
     frameNumber: 'FRAME 001',
-    image: '/images/portfolio/02_brown_studio_portrait.jpg',
-    alt: 'Studio portrait in deep brown attire against warm textured backdrop',
+    image: '/images/portfolio/IMG_2207.JPG',
+    alt: 'Seated studio portrait in brown attire against warm textured backdrop',
     title: 'The Portrait',
     category: 'Studio Photography',
-    role: 'featured-large',
-    isDemo: true,
+    orientation: 'portrait',
+    isDemo: false,
   },
   {
     id: 'frame-002',
     frameNumber: 'FRAME 002',
-    image: '/images/portfolio/03_white_pink_fashion.jpg',
+    image: '/images/portfolio/IMG_2210.JPG',
     alt: 'Fashion studio portrait in white and pink styling against charcoal grey',
     title: 'Soft Expressions',
-    category: 'Studio Photography',
-    role: 'secondary',
-    isDemo: true,
+    category: 'Fashion & Studio',
+    orientation: 'portrait',
+    isDemo: false,
   },
   {
     id: 'frame-003',
     frameNumber: 'FRAME 003',
-    image: '/images/portfolio/04_red_editorial_portrait.jpg',
-    alt: 'Editorial studio portrait in red dress against rich umber backdrop',
+    image: '/images/portfolio/IMG_2198.JPG',
+    alt: 'Editorial studio portrait in red dress illuminated against warm umber tone',
     title: 'In Colour',
     category: 'Studio Photography',
-    role: 'vertical',
+    orientation: 'portrait',
     isDemo: false,
   },
   {
     id: 'frame-004',
     frameNumber: 'FRAME 004',
-    image: '/images/portfolio/05_black_studio_portrait.jpg',
+    image: '/images/portfolio/IMG_2199.JPG',
+    alt: 'Side-profile studio portrait in red dress looking over shoulder',
+    title: 'The Silhouette',
+    category: 'Editorial Portrait',
+    orientation: 'portrait',
+    isDemo: false,
+  },
+  {
+    id: 'frame-005',
+    frameNumber: 'FRAME 005',
+    image: '/images/portfolio/IMG_2202.JPG',
+    alt: 'Intimate close-up portrait in red styling capturing gentle gaze',
+    title: 'Closer Still',
+    category: 'Studio Photography',
+    orientation: 'portrait',
+    isDemo: false,
+  },
+  {
+    id: 'frame-006',
+    frameNumber: 'FRAME 006',
+    image: '/images/portfolio/IMG_2205.JPG',
     alt: 'Dramatic low-key studio portrait in black sheer styling',
     title: 'The Studio Mood',
     category: 'Studio Photography',
-    role: 'dramatic',
+    orientation: 'portrait',
+    isDemo: false,
+  },
+  {
+    id: 'frame-007',
+    frameNumber: 'FRAME 007',
+    image: '/images/portfolio/IMG_1545.JPG',
+    alt: 'Outdoor portrait seated on coastal rocks overlooking sea and misty hills',
+    title: 'By the Coast',
+    category: 'Outdoor Portrait',
+    orientation: 'landscape',
     isDemo: false,
   },
 ];
@@ -168,111 +195,70 @@ export const JOURNEY_DATA = {
   },
 };
 
-export const EXPERTISE_SKILLS: ExpertiseItem[] = [
+export const CRAFT_PILLARS: CraftPillar[] = [
   {
     code: '01',
     name: 'Camera Operation',
-    focus: 'Technical',
+    subtitle: 'Optical Control & Precision',
     detail:
-      'Precise exposure, focus control, and dependable handling across studio and on-location setups.',
-    visual: arunadeshPortrait,
+      'Confident manual exposure, focus accuracy, and lens choice tailored to both controlled studio sets and dynamic outdoor light.',
+    visual: '/images/portfolio/IMG_1147.JPEG',
     visualAlt: 'Arunadesh V.C. operating his Canon camera',
     visualPosition: 'object-center',
-    overlayMode: 'viewfinder',
+    guidesDefault: false,
   },
   {
     code: '02',
-    name: 'Portrait Photography',
-    focus: 'Discipline',
+    name: 'Lighting Techniques',
+    subtitle: 'Sculpting Light & Shadow',
     detail:
-      'Drawing out natural expression, posture, and quiet presence in front of the lens.',
-    visual: '/images/portfolio/05_black_studio_portrait.jpg',
-    visualAlt: 'Expressive low-key studio portrait',
-    visualPosition: 'object-[50%_18%]',
-    overlayMode: 'viewfinder',
+      'Using key strobes, reflectors, natural daylight, and textured backdrops to shape skin tone, depth, and mood inside every frame.',
+    visual: '/images/portfolio/IMG_2207.JPG',
+    visualAlt: 'Warm directional studio lighting on seated portrait',
+    visualPosition: 'object-[50%_14%]',
+    guidesDefault: false,
   },
   {
     code: '03',
-    name: 'Fashion Photography',
-    focus: 'Discipline',
+    name: 'Composition',
+    subtitle: 'Balance & Visual Weight',
     detail:
-      'Balancing silhouette, wardrobe detail, and editorial attitude in motion or stillness.',
-    visual: '/images/portfolio/04_red_editorial_portrait.jpg',
-    visualAlt: 'Editorial fashion portrait in red styling',
-    visualPosition: 'object-[50%_15%]',
-    overlayMode: 'viewfinder',
+      'Arranging subject posture, negative space, and leading lines so the viewer’s eye lands naturally on emotion first.',
+    visual: '/images/portfolio/IMG_1545.JPG',
+    visualAlt: 'Balanced coastal landscape and subject composition',
+    visualPosition: 'object-center',
+    guidesDefault: true,
   },
   {
     code: '04',
-    name: 'E-commerce Photography',
-    focus: 'Discipline',
+    name: 'Framing',
+    subtitle: 'Perspective & Edge Tension',
     detail:
-      'Clean, sharp, detail-forward product presentation tailored for digital storefronts.',
-    overlayMode: 'geometry',
+      'Choosing angles, silhouettes, and crop proportions that isolate gesture and strengthen presence within the border.',
+    visual: '/images/portfolio/IMG_2199.JPG',
+    visualAlt: 'Side-profile editorial framing',
+    visualPosition: 'object-[50%_14%]',
+    guidesDefault: true,
   },
   {
     code: '05',
-    name: 'Architectural Photography',
-    focus: 'Discipline',
-    detail:
-      'Capturing structural geometry, natural light falloff, and spatial depth.',
-    overlayMode: 'geometry',
-  },
-  {
-    code: '06',
-    name: 'Event Photography',
-    focus: 'Discipline',
-    detail:
-      'Anticipating candid emotion, atmosphere, and key moments as celebrations unfold.',
-    visual: arunadeshPortrait,
-    visualAlt: 'Capturing live moments through the camera viewfinder',
-    visualPosition: 'object-center',
-    overlayMode: 'viewfinder',
-  },
-  {
-    code: '07',
-    name: 'Lighting Techniques',
-    focus: 'Craft',
-    detail:
-      'Shaping strobes, natural daylight, reflectors, and backdrops to set the mood of each frame.',
-    visual: '/images/portfolio/02_brown_studio_portrait.jpg',
-    visualAlt: 'Warm directional studio lighting and backdrop tonal gradient',
-    visualPosition: 'object-[50%_14%]',
-    overlayMode: 'lighting',
-  },
-  {
-    code: '08',
-    name: 'Composition',
-    focus: 'Craft',
-    detail:
-      'Arranging visual weight, leading lines, and negative space with intention.',
-    visual: '/images/portfolio/03_white_pink_fashion.jpg',
-    visualAlt: 'Balanced studio portrait framing',
-    visualPosition: 'object-[50%_15%]',
-    overlayMode: 'thirds',
-  },
-  {
-    code: '09',
-    name: 'Framing',
-    focus: 'Craft',
-    detail:
-      'Choosing focal perspective and crop tension so every edge supports the story.',
-    visual: '/images/portfolio/05_black_studio_portrait.jpg',
-    visualAlt: 'Tight editorial framing around expression',
-    visualPosition: 'object-[50%_18%]',
-    overlayMode: 'thirds',
-  },
-  {
-    code: '10',
     name: 'Post-processing',
-    focus: 'Craft',
+    subtitle: 'Tonal Fidelity & Grade',
     detail:
-      'Refining tone, skin fidelity, contrast, and colour harmony without losing authenticity.',
-    visual: '/images/portfolio/04_red_editorial_portrait.jpg',
-    visualAlt: 'Rich colour grading and natural skin tones in studio portraiture',
-    visualPosition: 'object-[50%_15%]',
-    overlayMode: 'lighting',
+      'Thoughtful darkroom refinement of contrast, highlight roll-off, and rich natural colour while keeping skin authentic.',
+    visual: '/images/portfolio/IMG_2202.JPG',
+    visualAlt: 'Close-up studio colour grading and natural tonal fidelity',
+    visualPosition: 'object-[50%_18%]',
+    guidesDefault: false,
   },
+];
+
+export const APPLIED_DISCIPLINES = [
+  'Portrait Photography',
+  'Fashion Photography',
+  'E-commerce Photography',
+  'Architectural Photography',
+  'Event Photography',
 ];
 
 export const CREATIVE_PROCESS: ProcessStep[] = [

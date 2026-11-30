@@ -7,7 +7,7 @@ interface GalleryProps {
 }
 
 export function Gallery({ onSelectFrame }: GalleryProps) {
-  const [frame1, frame2, frame3, frame4] = STUDIO_SESSIONS;
+  const [frame1, frame2, frame3, frame4, frame5, frame6, frame7] = STUDIO_SESSIONS;
 
   const renderFrame = (
     frame: PhotoFrame,
@@ -18,7 +18,7 @@ export function Gallery({ onSelectFrame }: GalleryProps) {
       key={frame.id}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       className="group"
     >
@@ -35,7 +35,7 @@ export function Gallery({ onSelectFrame }: GalleryProps) {
             src={frame.image}
             alt={frame.alt}
             loading="lazy"
-            className={`w-full object-cover ${imagePosition} transition-transform duration-700 ease-out group-hover:scale-[1.035] ${aspectClass}`}
+            className={`w-full object-cover ${imagePosition} transition-transform duration-700 ease-out group-hover:scale-[1.03] ${aspectClass}`}
           />
 
           <div
@@ -79,7 +79,7 @@ export function Gallery({ onSelectFrame }: GalleryProps) {
             <div className="flex items-center gap-3 text-[10px] tracking-[0.28em] uppercase text-[#B49A73]">
               <span>01</span>
               <span className="h-[1px] w-8 bg-[#B49A73]/60" />
-              <span>Featured Collection</span>
+              <span>Selected Photography</span>
             </div>
 
             <h2
@@ -96,34 +96,54 @@ export function Gallery({ onSelectFrame }: GalleryProps) {
               &ldquo;A study of light, style and expression.&rdquo;
             </p>
             <p className="mt-2 text-[11px] tracking-[0.18em] uppercase text-[#A5A19A]/70">
-              Select any frame to open the viewer
+              Select any frame to inspect in full resolution
             </p>
           </div>
         </div>
 
-        {/* Asymmetric Editorial Masonry Spread */}
+        {/* Asymmetric Editorial Masonry Layout for all 7 Original Photographs */}
         <div className="mt-14 space-y-14 lg:mt-20 lg:space-y-20">
-          {/* Row 1: Large Editorial Portrait (left) + Offset Secondary Portrait (right) */}
+          {/* Row 1: Seated Brown Studio Portrait + White/Pink Fashion */}
           <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-12 lg:gap-14">
             <div className="md:col-span-7">
-              {frame1 && renderFrame(frame1, 'aspect-[4/4.4]', 'object-[50%_14%]')}
+              {frame1 && renderFrame(frame1, 'aspect-[2/3]', 'object-top')}
             </div>
 
             <div className="md:col-span-5 md:pt-20 lg:pt-28">
-              {frame2 && renderFrame(frame2, 'aspect-square', 'object-[50%_15%]')}
+              {frame2 && renderFrame(frame2, 'aspect-[2/3]', 'object-top')}
             </div>
           </div>
 
-          {/* Row 2: Two Full-Resolution 2:3 Vertical Studio Portraits */}
+          {/* Row 2: Red Editorial Series (Three-Quarter + Profile) */}
           <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-12 lg:gap-14">
-            <div className="md:col-span-5">
+            <div className="md:col-span-5 md:pt-12">
               {frame3 && renderFrame(frame3, 'aspect-[2/3]', 'object-top')}
             </div>
 
-            <div className="md:col-span-6 md:col-start-7 md:pt-14 lg:pt-20">
+            <div className="md:col-span-6 md:col-start-7">
               {frame4 && renderFrame(frame4, 'aspect-[2/3]', 'object-top')}
             </div>
           </div>
+
+          {/* Row 3: Red Close-up + Dramatic Low-Key Black Studio Portrait */}
+          <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-12 lg:gap-14">
+            <div className="md:col-span-6">
+              {frame5 && renderFrame(frame5, 'aspect-[2/3]', 'object-top')}
+            </div>
+
+            <div className="md:col-span-5 md:col-start-8 md:pt-16">
+              {frame6 && renderFrame(frame6, 'aspect-[2/3]', 'object-top')}
+            </div>
+          </div>
+
+          {/* Row 4: Wide Natural Coastal Portrait (4:3) */}
+          {frame7 && (
+            <div className="grid grid-cols-1 md:grid-cols-12">
+              <div className="md:col-span-10 md:col-start-2">
+                {renderFrame(frame7, 'aspect-[4/3]', 'object-center')}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
